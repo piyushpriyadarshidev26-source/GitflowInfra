@@ -10,7 +10,7 @@ terraform{
         storage_account_name="bhandaristg"
         container_name="bhandar"
         resource_group_name="Bhandar-Rg"
-        key="bftfstate"
+        key="devtfstate"
 
     }
 }
