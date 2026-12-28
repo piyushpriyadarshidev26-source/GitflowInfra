@@ -8,8 +8,8 @@ resource "azurerm_linux_virtual_machine" "vm" {
   resource_group_name = each.value.resource_group_name
   location            = each.value.location
   size                = each.value.vm_size
-  admin_username      = data.azurerm_key_vault_secret.username.value
-  admin_password      =data.azurerm_key_vault_secret.password.value
+  admin_username      = data.azurerm_key_vault_secret.name[each.key].value
+  admin_password      =data.azurerm_key_vault_secret.pwd[each.key].value
   network_interface_ids = [
     data.azurerm_network_interface.dnic[each.key].id
   ]

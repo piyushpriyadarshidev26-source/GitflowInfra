@@ -10,12 +10,15 @@ data "azurerm_key_vault" "dkey" {
   resource_group_name = "Bhandar-Rg"
 }
 
-data "azurerm_key_vault_secret" "username"{
-    name="username"
+data "azurerm_key_vault_secret" "name"{
+    for_each=var.vmx
+    name=each.value.username
     key_vault_id = data.azurerm_key_vault.dkey.id
 }
 
-data "azurerm_key_vault_secret" "password"{
-    name="password"
+data "azurerm_key_vault_secret" "pwd"{
+    for_each=var.vmx
+    name=each.value.password
     key_vault_id = data.azurerm_key_vault.dkey.id
 }
+
